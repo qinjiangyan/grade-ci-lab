@@ -9,23 +9,23 @@ pipeline {
         pollSCM('H/2 * * * *')
     }
     stages {
-        stage('Install') {
-            steps { bat 'npm.cmd ci' }
-        }
-        stage('Build') {
-            steps { bat 'npm.cmd ci --prefer-offline --no-audit --no-fund --loglevel=info' }
-        }
-        stage('API tests') {
-            steps { bat 'npm.cmd test' }
-            post {
-                always { junit 'reports/newman.xml' }
-            }
-        }
-        stage('Archive') {
-            steps { archiveArtifacts artifacts: 'dist/**', fingerprint: true }
-        }
-        stage('Deploy to staging') {
-            steps { bat 'npm.cmd run deploy' }
+    stage('Install') {
+        steps { powershell 'npm.cmd ci --prefer-offline --no-audit --no-fund' }
+    }
+    stage('Build') {
+        steps { powershell 'npm.cmd run build' }
+    }
+    stage('API tests') {
+        steps { powershell 'npm.cmd test' }
+        post {
+            always { junit 'reports/newman.xml' }
         }
     }
+    stage('Archive') {
+        steps { archiveArtifacts artifacts: 'dist/**', fingerprint: true }
+    }
+    stage('Deploy to staging') {
+        steps { powershell 'npm.cmd run deploy' }
+    }
+}
 }
