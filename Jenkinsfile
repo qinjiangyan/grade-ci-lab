@@ -13,7 +13,7 @@ pipeline {
             steps { bat 'npm.cmd ci' }
         }
         stage('Build') {
-            steps { bat 'npm.cmd run build' }
+            steps { bat 'npm.cmd ci --prefer-offline --no-audit --no-fund --loglevel=info' }
         }
         stage('API tests') {
             steps { bat 'npm.cmd test' }
